@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>TugasFarhan — Gaming Hub</title>
+    <style type="text/tailwindcss">
+      * { box-sizing: border-box; }
+
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: #f8f7ff;
+        color: #1a1a2e;
+        overflow-x: hidden;
+      }
+
+      .font-space { font-family: 'Space Grotesk', sans-serif; }
+
+      
+      .dot-bg {
+        background-image: radial-gradient(circle, #d4c5f9 1px, transparent 1px);
+        background-size: 28px 28px;
+      }
+
+     
+      @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-14px) rotate(3deg); }
+      }
+      .float-anim { animation: float 5s ease-in-out infinite; }
+      .float-anim-2 { animation: float 6s ease-in-out infinite; animation-delay: 1s; }
+      .float-anim-3 { animation: float 4.5s ease-in-out infinite; animation-delay: 2s; }
+
+      
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .anim-1 { animation: fadeInUp 0.7s ease-out both; }
+      .anim-2 { animation: fadeInUp 0.7s ease-out 0.15s both; }
+      .anim-3 { animation: fadeInUp 0.7s ease-out 0.3s both; }
+      .anim-4 { animation: fadeInUp 0.7s ease-out 0.45s both; }
+      .anim-5 { animation: fadeInUp 0.7s ease-out 0.6s both; }
+
+     
+      .btn-main {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.25s ease;
+      }
+      .btn-main:hover { transform: translateY(-2px); }
+      .btn-main:active { transform: translateY(0); }
+
+      /* Card hover */
+      .game-card {
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+      }
+      .game-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 24px 60px -12px rgba(0,0,0,0.15);
+      }
+
+      
+      @keyframes progress-fill {
+        from { width: 0%; }
+        to { width: var(--w); }
+      }
+      .progress-bar {
+        width: 0%;
+        animation: progress-fill 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      }
+
+    
+      .blob-1 {
+        border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+        animation: blobMorph 8s ease-in-out infinite;
+      }
+      .blob-2 {
+        border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%;
+        animation: blobMorph 10s ease-in-out infinite reverse;
+      }
+      @keyframes blobMorph {
+        0%, 100% { border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; }
+        33% { border-radius: 30% 70% 40% 60% / 60% 30% 70% 40%; }
+        66% { border-radius: 70% 30% 60% 40% / 40% 70% 30% 60%; }
+      }
+
+     
+      @keyframes spin-slow { to { transform: rotate(360deg); } }
+      .spin-slow { animation: spin-slow 12s linear infinite; }
+
+     
+      @keyframes ticker {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+      .ticker-inner { animation: ticker 22s linear infinite; }
+
+      
+      .sq { border-radius: 20px; }
+      .sq-sm { border-radius: 14px; }
+      .sq-xs { border-radius: 10px; }
+
+      
+      @keyframes pulseDot {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.5); opacity: 0.6; }
+      }
+      .pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; }
+
+     
+      .navbar-glass {
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        background: rgba(248, 247, 255, 0.88);
+        border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+      }
+
+      
+      .tag-purple { background: #ede9fe; color: #7c3aed; }
+      .tag-rose { background: #ffe4e6; color: #e11d48; }
+      .tag-amber { background: #fef3c7; color: #d97706; }
+      .tag-teal { background: #ccfbf1; color: #0d9488; }
+
+      
+      .divider {
+        height: 3px;
+        background: linear-gradient(to right, #a78bfa, #f472b6, #fb923c, #34d399);
+        border-radius: 99px;
+        opacity: 0.4;
+      }
+
+      
+      @keyframes badgeIn {
+        0% { transform: scale(0.7); opacity: 0; }
+        60% { transform: scale(1.08); }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      .badge-in { animation: badgeIn 0.5s ease-out 0.2s both; }
+    </style>
+  </head>
+
+  <body class="min-h-screen dot-bg">
+
+    
+    <nav class="fixed top-0 left-0 right-0 z-50 navbar-glass">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex items-center justify-between h-16">
+
+         
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 sq-xs bg-gradient-to-br from-violet-500 to-pink-500 flex items-center justify-center shadow-lg shadow-violet-200/60">
+              <span class="text-white font-space font-bold text-sm">TF</span>
+            </div>
+            <span class="font-space font-bold text-lg text-gray-900 tracking-tight">
+              Tugas<span class="text-violet-600">Farhan</span>
+            </span>
+          </div>
+
+          
+          <div class="hidden md:flex items-center gap-7">
+            <a href="#" class="text-sm font-semibold text-violet-600">Home</a>
+            <a href="#games" class="text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors">Games</a>
+            <a href="#leaderboard" class="text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors">Ranking</a>
+            <a href="#about" class="text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors">Tentang</a>
+          </div>
+
+          
+          <div class="flex items-center gap-2.5">
+            <button class="hidden sm:block text-sm font-semibold text-gray-600 px-4 py-2 rounded-full hover:bg-gray-100 transition-all">
+              Masuk
+            </button>
+            <button class="btn-main text-sm font-bold text-white px-5 py-2 sq-xs bg-gradient-to-r from-violet-500 to-pink-500 shadow-lg shadow-violet-200 hover:shadow-xl hover:shadow-violet-200">
+              Daftar ✦
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+   
+    <section class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+
+      
+      <div class="absolute top-28 -left-10 w-72 h-72 blob-1 bg-violet-200/60 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-16 -right-10 w-80 h-80 blob-2 bg-pink-200/60 blur-3xl pointer-events-none"></div>
+      <div class="absolute top-1/3 right-1/3 w-52 h-52 blob-1 bg-amber-200/50 blur-2xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-20 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center w-full">
+
+        
+        <div>
+          <div class="anim-1 badge-in inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 sq rounded-full shadow-sm mb-8">
+            <span class="w-2 h-2 bg-emerald-400 rounded-full pulse-dot"></span>
+            <span class="text-sm font-semibold text-gray-700">🎮 Tournament sedang berlangsung!</span>
+          </div>
+
+          <h1 class="anim-2 font-space font-bold leading-[1.1] mb-6">
+            <span class="block text-5xl sm:text-6xl lg:text-7xl text-gray-900">Arena Game</span>
+            <span class="block text-5xl sm:text-6xl lg:text-7xl bg-gradient-to-r from-violet-600 via-pink-500 to-orange-400 bg-clip-text text-transparent">Paling Seru</span>
+            <span class="block text-5xl sm:text-6xl lg:text-7xl text-gray-900">di Indonesia</span>
+          </h1>
+
+          
+          <p class="anim-3 text-lg text-gray-500 leading-relaxed mb-10 max-w-lg">
+           ikuti game kami untuk dapatkan hadiah dari perlombaan yang kami selenggarakan! <span class="font-semibold text-violet-600">TugasFarhan</span>!
+          </p>
+
+          
+          <div class="anim-4 flex flex-col sm:flex-row gap-3 mb-12">
+            <button class="btn-main font-bold text-white px-8 py-4 sq-xs bg-gradient-to-r from-violet-600 to-pink-500 shadow-xl shadow-violet-200 text-base hover:shadow-2xl hover:shadow-violet-300">
+              🚀 Mulai Bermain
+            </button>
+            <button class="btn-main font-semibold text-gray-700 px-8 py-4 sq-xs bg-white border-2 border-gray-200 hover:border-violet-300 text-base shadow-sm">
+              🏆 Lihat Tournament
+            </button>
+          </div>
+
+          
+          <div class="anim-5 flex items-center gap-8 flex-wrap">
+            <div>
+              <div class="font-space font-bold text-2xl text-gray-900">2.4M+</div>
+              <div class="text-sm text-gray-400 font-medium">Pemain aktif</div>
+            </div>
+            <div class="w-px h-10 bg-gray-200"></div>
+            <div>
+              <div class="font-space font-bold text-2xl text-gray-900">Rp 50M</div>
+              <div class="text-sm text-gray-400 font-medium">Total hadiah</div>
+            </div>
+            <div class="w-px h-10 bg-gray-200"></div>
+            <div>
+              <div class="font-space font-bold text-2xl text-gray-900">128</div>
+              <div class="text-sm text-gray-400 font-medium">Tournament</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative flex items-center justify-center h-[420px] lg:h-[520px]">
+
+          <div class="absolute w-80 h-80 rounded-full border-2 border-dashed border-violet-200/60 spin-slow pointer-events-none"></div>
+          <div class="absolute w-60 h-60 rounded-full border border-pink-200/60 pointer-events-none"></div>
+
+          <div class="relative z-10 w-64 sq bg-white shadow-2xl shadow-violet-100/80 p-6 text-center border border-gray-100">
+            <div class="text-7xl mb-4 float-anim">🎮</div>
+            <div class="font-space font-bold text-gray-900 text-lg mb-1">VOIDSTRIKE</div>
+            <div class="text-sm text-gray-400 mb-4">MOBA · 89K online</div>
+            <div class="flex items-center justify-center gap-1 mb-5">
+              <span class="text-amber-400 text-sm">★★★★★</span>
+              <span class="text-sm font-bold text-gray-700 ml-1">9.9</span>
+            </div>
+            <button class="w-full py-2.5 sq-xs bg-gradient-to-r from-violet-500 to-pink-500 text-white text-sm font-bold hover:opacity-90 transition-opacity">
+              Daftar Sekarang
+            </button>
+          </div>
+
+          <div class="absolute top-8 right-0 w-40 sq-sm bg-white shadow-lg shadow-pink-100/80 p-3.5 float-anim-2 border border-gray-100">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="text-2xl">🎯</span>
+              <div>
+                <div class="text-xs font-bold text-gray-800">FPS Mode</div>
+                <div class="text-xs text-gray-400">12K online</div>
+              </div>
+            </div>
+            <div class="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+              <div class="h-full w-3/4 bg-gradient-to-r from-violet-400 to-pink-400 rounded-full"></div>
+            </div>
+          </div>
+
+          
+          <div class="absolute bottom-12 -left-2 w-44 sq-sm bg-white shadow-lg shadow-amber-100/80 p-3.5 float-anim-3 border border-gray-100">
+            <div class="text-xs font-semibold text-gray-400 mb-1">🏆 Top Prize</div>
+            <div class="font-space font-bold text-orange-500 text-xl">Rp 15 Juta</div>
+            <div class="text-xs text-gray-400">Phantom Protocol</div>
+          </div>
+
+          
+          <div class="absolute top-1/2 -right-4 w-32 sq-sm bg-white shadow-lg shadow-teal-100/80 p-3 float-anim border border-gray-100">
+            <div class="text-center">
+              <div class="text-2xl">⚡</div>
+              <div class="text-xs font-bold text-gray-700 mt-1">Ping Rendah</div>
+              <div class="font-space font-bold text-teal-500 text-sm">&lt; 10ms</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   
+    <div class="bg-white border-y border-gray-100 py-4 overflow-hidden">
+      <div class="ticker-inner flex gap-12 whitespace-nowrap text-sm font-semibold text-gray-400">
+        <span>🎯 PHANTOM PROTOCOL · FPS</span><span class="text-violet-400 mx-2">✦</span>
+        <span>⚔️ VOIDSTRIKE LEGENDS · MOBA</span><span class="text-pink-400 mx-2">✦</span>
+        <span>🔫 ZERO GRAVITY DROP · BR</span><span class="text-orange-400 mx-2">✦</span>
+        <span>🏎️ SPEEDRUN ULTRA · RACING</span><span class="text-teal-400 mx-2">✦</span>
+        <span>🧙 REALM OF CHAOS · RPG</span><span class="text-amber-400 mx-2">✦</span>
+        <span>🎯 PHANTOM PROTOCOL · FPS</span><span class="text-violet-400 mx-2">✦</span>
+        <span>⚔️ VOIDSTRIKE LEGENDS · MOBA</span><span class="text-pink-400 mx-2">✦</span>
+        <span>🔫 ZERO GRAVITY DROP · BR</span><span class="text-orange-400 mx-2">✦</span>
+        <span>🏎️ SPEEDRUN ULTRA · RACING</span><span class="text-teal-400 mx-2">✦</span>
+        <span>🧙 REALM OF CHAOS · RPG</span><span class="text-amber-400 mx-2">✦</span>
+      </div>
+    </div>
+
+ 
+    <section id="games" class="py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+        <div class="text-center mb-16">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-violet-50 border border-violet-100 rounded-full mb-4">
+            <span class="text-xs font-bold text-violet-600 uppercase tracking-widest">Game Pilihan</span>
+          </div>
+          <h2 class="font-space font-bold text-4xl sm:text-5xl text-gray-900 mb-4">
+            Pilih <span class="bg-gradient-to-r from-violet-600 to-pink-500 bg-clip-text text-transparent">Arena-mu</span>
+          </h2>
+          <p class="text-gray-400 text-lg max-w-lg mx-auto">Kompetisi di berbagai genre game paling seru dan menantang di Indonesia.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <div class="game-card bg-white sq overflow-hidden shadow-sm border border-gray-100 cursor-pointer group">
+            <div class="relative h-52 bg-gradient-to-br from-violet-50 to-purple-100 flex items-center justify-center">
+              <div class="float-anim text-7xl z-10 relative">🎯</div>
+              <div class="absolute top-3 left-3 tag-purple text-xs font-bold px-3 py-1 rounded-full">FPS</div>
+              <div class="absolute top-3 right-3 flex items-center gap-1 bg-white/80 backdrop-blur-sm px-2 py-1 rounded-full">
+                <span class="text-amber-400 text-xs">★</span>
+                <span class="text-xs font-bold text-gray-700">9.8</span>
+              </div>
+              <div class="absolute bottom-3 right-3 flex items-center gap-1.5 bg-white/80 backdrop-blur-sm px-2.5 py-1 rounded-full">
+                <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full pulse-dot"></span>
+                <span class="text-xs font-semibold text-gray-600">12,440 online</span>
+              </div>
+            </div>
+            <div class="p-5">
+              <h3 class="font-space font-bold text-lg text-gray-900 mb-2 group-hover:text-violet-600 transition-colors">Phantom Protocol</h3>
+              <p class="text-sm text-gray-400 leading-relaxed mb-5">lomba game hengker wifi.</p>
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-medium text-gray-400 mb-0.5">Prize Pool</div>
+                  <div class="font-space font-bold text-violet-600">Rp 15.000.000</div>
+                </div>
+                <button class="btn-main text-xs font-bold text-white px-5 py-2.5 sq-xs bg-violet-600 hover:bg-violet-700 shadow-md shadow-violet-200">
+                  Daftar →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-card bg-white sq overflow-hidden shadow-lg border-2 border-amber-300 cursor-pointer group relative">
+            <div class="absolute top-5 left-0 bg-gradient-to-r from-amber-400 to-orange-400 text-white text-xs font-black px-4 py-1 rounded-r-full shadow z-10">
+              ⭐ FEATURED
+            </div>
+            <div class="relative h-52 bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center">
+              <div class="float-anim-2 text-7xl z-10 relative">⚔️</div>
+              <div class="absolute top-3 right-3 flex items-center gap-1 bg-white/80 backdrop-blur-sm px-2 py-1 rounded-full">
+                <span class="text-amber-400 text-xs">★</span>
+                <span class="text-xs font-bold text-gray-700">9.9</span>
+              </div>
+              <div class="absolute bottom-3 right-3 flex items-center gap-1.5 bg-white/80 backdrop-blur-sm px-2.5 py-1 rounded-full">
+                <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full pulse-dot"></span>
+                <span class="text-xs font-semibold text-gray-600">89,120 online</span>
+              </div>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-2 mb-2">
+                <h3 class="font-space font-bold text-lg text-gray-900 group-hover:text-orange-500 transition-colors">Voidstrike Legends</h3>
+                <span class="tag-amber text-xs font-bold px-2 py-0.5 rounded-full">MOBA</span>
+              </div>
+              <p class="text-sm text-gray-400 leading-relaxed mb-5">lomba game untuk buat malware berbahaya.</p>
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-medium text-gray-400 mb-0.5">Prize Pool</div>
+                  <div class="font-space font-bold text-orange-500">Rp 50.000.000</div>
+                </div>
+                <button class="btn-main text-xs font-bold text-white px-5 py-2.5 sq-xs bg-gradient-to-r from-amber-400 to-orange-500 shadow-md shadow-orange-200">
+                  Daftar →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-card bg-white sq overflow-hidden shadow-sm border border-gray-100 cursor-pointer group">
+            <div class="relative h-52 bg-gradient-to-br from-rose-50 to-pink-100 flex items-center justify-center">
+              <div class="float-anim-3 text-7xl z-10 relative">🔫</div>
+              <div class="absolute top-3 left-3 tag-rose text-xs font-bold px-3 py-1 rounded-full">BATTLE ROYALE</div>
+              <div class="absolute top-3 right-3 flex items-center gap-1 bg-white/80 backdrop-blur-sm px-2 py-1 rounded-full">
+                <span class="text-amber-400 text-xs">★</span>
+                <span class="text-xs font-bold text-gray-700">9.5</span>
+              </div>
+              <div class="absolute bottom-3 right-3 flex items-center gap-1.5 bg-white/80 backdrop-blur-sm px-2.5 py-1 rounded-full">
+                <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full pulse-dot"></span>
+                <span class="text-xs font-semibold text-gray-600">34,781 online</span>
+              </div>
+            </div>
+            <div class="p-5">
+              <h3 class="font-space font-bold text-lg text-gray-900 mb-2 group-hover:text-pink-600 transition-colors">Zero Gravity Drop</h3>
+              <p class="text-sm text-gray-400 leading-relaxed mb-5">Battle Royale dengan mekanik gravitasi nol. 100 pemain, satu pemenang, arena yang berubah tiap ronde.</p>
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-medium text-gray-400 mb-0.5">Prize Pool</div>
+                  <div class="font-space font-bold text-pink-600">Rp 25.000.000</div>
+                </div>
+                <button class="btn-main text-xs font-bold text-white px-5 py-2.5 sq-xs bg-pink-500 hover:bg-pink-600 shadow-md shadow-pink-200">
+                  Daftar →
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8"><div class="divider"></div></div>
+
+  
+    <section id="leaderboard" class="py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+        <div class="text-center mb-16">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-amber-50 border border-amber-100 rounded-full mb-4">
+            <span class="text-xs font-bold text-amber-600 uppercase tracking-widest">Hall of Legends</span>
+          </div>
+          <h2 class="font-space font-bold text-4xl sm:text-5xl text-gray-900 mb-4">
+            Top <span class="bg-gradient-to-r from-amber-500 to-orange-400 bg-clip-text text-transparent">Player</span>
+          </h2>
+          <p class="text-gray-400 text-lg">Berikut adalah bintang kita malam ini ges</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+
+          <div class="lg:col-span-3 bg-white sq shadow-sm border border-gray-100 overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/60">
+              <span class="font-space font-bold text-sm text-gray-700">Season 12 Rankings</span>
+              <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-100 px-3 py-1 rounded-full">
+                <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full pulse-dot"></span>
+                <span class="text-xs font-semibold text-emerald-600">Live</span>
+              </div>
+            </div>
+
+            <div class="divide-y divide-gray-50">
+              <div class="flex items-center gap-4 px-6 py-4 hover:bg-amber-50/50 transition-colors cursor-pointer group">
+                <div class="w-8 text-center text-xl">🥇</div>
+                <div class="w-10 h-10 sq-sm bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center font-space font-bold text-white text-sm shadow-md">FM</div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-space font-bold text-sm text-gray-900 group-hover:text-amber-600 transition-colors">Fajar musang12</div>
+                  <div class="text-xs text-gray-400">Phantom Protocol · FPS</div>
+                </div>
+                <div class="text-right">
+                  <div class="font-space font-bold text-amber-500">14,820</div>
+                  <div class="text-xs font-medium text-emerald-500">▲ +240</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 px-6 py-4 hover:bg-violet-50/50 transition-colors cursor-pointer group">
+                <div class="w-8 text-center text-xl">🥈</div>
+                <div class="w-10 h-10 sq-sm bg-gradient-to-br from-slate-300 to-slate-500 flex items-center justify-center font-space font-bold text-white text-sm shadow-md">AK</div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-space font-bold text-sm text-gray-900 group-hover:text-violet-600 transition-colors">Apdan keledai</div>
+                  <div class="text-xs text-gray-400">Voidstrike Legends · MOBA</div>
+                </div>
+                <div class="text-right">
+                  <div class="font-space font-bold text-violet-500">13,450</div>
+                  <div class="text-xs font-medium text-emerald-500">▲ +190</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 px-6 py-4 hover:bg-orange-50/50 transition-colors cursor-pointer group">
+                <div class="w-8 text-center text-xl">🥉</div>
+                <div class="w-10 h-10 sq-sm bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center font-space font-bold text-white text-sm shadow-md">BB</div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-space font-bold text-sm text-gray-900 group-hover:text-orange-500 transition-colors">Bimo biawak</div>
+                  <div class="text-xs text-gray-400">Zero Gravity Drop · BR</div>
+                </div>
+                <div class="text-right">
+                  <div class="font-space font-bold text-orange-500">12,880</div>
+                  <div class="text-xs font-medium text-red-400">▼ -30</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 px-6 py-4 hover:bg-gray-50 transition-colors cursor-pointer group">
+                <div class="w-8 text-center font-space font-bold text-gray-300 text-base">4</div>
+                <div class="w-10 h-10 sq-sm bg-gradient-to-br from-blue-400 to-indigo-600 flex items-center justify-center font-space font-bold text-white text-sm shadow-md">BK</div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-space font-bold text-sm text-gray-900 group-hover:text-blue-600 transition-colors">Bagas kerapu</div>
+                  <div class="text-xs text-gray-400">Phantom Protocol · FPS</div>
+                </div>
+                <div class="text-right">
+                  <div class="font-space font-bold text-gray-400">11,200</div>
+                  <div class="text-xs font-medium text-emerald-500">▲ +88</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 px-6 py-4 hover:bg-gray-50 transition-colors cursor-pointer group">
+                <div class="w-8 text-center font-space font-bold text-gray-300 text-base">5</div>
+                <div class="w-10 h-10 sq-sm bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center font-space font-bold text-white text-sm shadow-md">UR</div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-space font-bold text-sm text-gray-900 group-hover:text-teal-600 transition-colors">Uwik rimex15</div>
+                  <div class="text-xs text-gray-400">Voidstrike Legends · MOBA</div>
+                </div>
+                <div class="text-right">
+                  <div class="font-space font-bold text-gray-400">10,990</div>
+                  <div class="text-xs font-medium text-emerald-500">▲ +120</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-5">
+
+            <div class="bg-gradient-to-br from-amber-400 to-orange-500 sq p-6 text-white shadow-xl shadow-orange-200 relative overflow-hidden">
+              <div class="absolute -top-8 -right-8 w-28 h-28 bg-white/10 rounded-full"></div>
+              <div class="absolute -bottom-10 -left-4 w-36 h-36 bg-white/10 rounded-full"></div>
+              <div class="relative z-10">
+                <div class="text-xs font-bold uppercase tracking-widest mb-3 opacity-75">🏆 Champion of the Week</div>
+                <div class="font-space font-bold text-2xl mb-5">Fajar musang12</div>
+                <div class="grid grid-cols-3 gap-2 text-center">
+                  <div class="bg-white/20 rounded-xl p-2.5">
+                    <div class="font-space font-bold text-lg">98%</div>
+                    <div class="text-xs opacity-70">Win Rate</div>
+                  </div>
+                  <div class="bg-white/20 rounded-xl p-2.5">
+                    <div class="font-space font-bold text-lg">4.2</div>
+                    <div class="text-xs opacity-70">K/D Ratio</div>
+                  </div>
+                  <div class="bg-white/20 rounded-xl p-2.5">
+                    <div class="font-space font-bold text-lg">247</div>
+                    <div class="text-xs opacity-70">Matches</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white sq shadow-sm border border-gray-100 p-6 flex-1">
+              <div class="font-space font-bold text-sm text-gray-800 mb-5">Skill Metrics</div>
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between mb-2">
+                    <span class="text-sm font-medium text-gray-600">Aim Precision</span>
+                    <span class="text-sm font-bold text-violet-600">94%</span>
+                  </div>
+                  <div class="h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="progress-bar h-full rounded-full bg-gradient-to-r from-violet-500 to-purple-400" style="--w: 94%; animation-delay: 0.3s;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-2">
+                    <span class="text-sm font-medium text-gray-600">Reaction Speed</span>
+                    <span class="text-sm font-bold text-pink-500">87%</span>
+                  </div>
+                  <div class="h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="progress-bar h-full rounded-full bg-gradient-to-r from-pink-500 to-rose-400" style="--w: 87%; animation-delay: 0.5s;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-2">
+                    <span class="text-sm font-medium text-gray-600">Strategy IQ</span>
+                    <span class="text-sm font-bold text-amber-500">91%</span>
+                  </div>
+                  <div class="h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="progress-bar h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-400" style="--w: 91%; animation-delay: 0.7s;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-2">
+                    <span class="text-sm font-medium text-gray-600">Team Synergy</span>
+                    <span class="text-sm font-bold text-teal-500">79%</span>
+                  </div>
+                  <div class="h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="progress-bar h-full rounded-full bg-gradient-to-r from-teal-400 to-emerald-400" style="--w: 79%; animation-delay: 0.9s;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="about" class="py-24 bg-white border-y border-gray-100">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+        <div class="text-center mb-16">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-teal-50 border border-teal-100 rounded-full mb-4">
+            <span class="text-xs font-bold text-teal-600 uppercase tracking-widest">Kenapa TugasFarhan?</span>
+          </div>
+          <h2 class="font-space font-bold text-4xl sm:text-5xl text-gray-900">
+            Platform yang <span class="bg-gradient-to-r from-teal-500 to-emerald-500 bg-clip-text text-transparent">Kamu Butuhkan</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="group p-7 sq border-2 border-transparent hover:border-violet-200 bg-violet-50/40 hover:bg-violet-50 transition-all duration-300">
+            <div class="w-14 h-14 sq-xs bg-white flex items-center justify-center text-3xl mb-5 shadow-sm group-hover:scale-110 transition-transform duration-300 border border-violet-100">⚡</div>
+            <h3 class="font-space font-bold text-lg text-gray-900 mb-2">Infrastruktur Epik</h3>
+            <p class="text-sm text-gray-500 leading-relaxed">Server latensi ultra-rendah di 12 kota Indonesia. Ping di bawah 10ms untuk gaming yang sempurna.</p>
+          </div>
+          <div class="group p-7 sq border-2 border-transparent hover:border-pink-200 bg-pink-50/40 hover:bg-pink-50 transition-all duration-300">
+            <div class="w-14 h-14 sq-xs bg-white flex items-center justify-center text-3xl mb-5 shadow-sm group-hover:scale-110 transition-transform duration-300 border border-pink-100">🛡️</div>
+            <h3 class="font-space font-bold text-lg text-gray-900 mb-2">Anti-Cheat Canggih</h3>
+            <p class="text-sm text-gray-500 leading-relaxed">Sistem AI yang mendeteksi cheater secara real-time. Kompetisi yang adil untuk semua pemain.</p>
+          </div>
+          <div class="group p-7 sq border-2 border-transparent hover:border-teal-200 bg-teal-50/40 hover:bg-teal-50 transition-all duration-300">
+            <div class="w-14 h-14 sq-xs bg-white flex items-center justify-center text-3xl mb-5 shadow-sm group-hover:scale-110 transition-transform duration-300 border border-teal-100">💸</div>
+            <h3 class="font-space font-bold text-lg text-gray-900 mb-2">Instant Cashout</h3>
+            <p class="text-sm text-gray-500 leading-relaxed">Kemenangan langsung ke GoPay, OVO, atau rekening bank. Bayaran tercepat di industri!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="py-24">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center">
+        <div class="sq bg-gradient-to-br from-violet-600 via-purple-600 to-pink-600 p-14 shadow-2xl shadow-violet-200 relative overflow-hidden">
+          <div class="absolute -top-12 -left-12 w-52 h-52 bg-white/5 rounded-full"></div>
+          <div class="absolute -bottom-16 -right-8 w-64 h-64 bg-white/5 rounded-full"></div>
+
+          <div class="relative z-10">
+            <div class="text-5xl mb-5 float-anim">🎮</div>
+            <h2 class="font-space font-bold text-4xl sm:text-5xl text-white mb-4 leading-tight">
+              Siap Bertarung?
+            </h2>
+            <p class="text-lg text-white/70 mb-10 max-w-md mx-auto">
+              Daftar gratis sekarang dan mulai perjalanan gaming epikmu bersama TugasFarhan!
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+              <button class="btn-main w-full sm:w-auto font-bold text-violet-700 text-base px-10 py-4 sq-xs bg-white hover:bg-gray-50 shadow-lg">
+                🚀 Daftar Gratis Sekarang
+              </button>
+              <button class="btn-main w-full sm:w-auto font-semibold text-white text-base px-10 py-4 sq-xs border-2 border-white/30 hover:border-white/60 hover:bg-white/10">
+                Pelajari Lebih →
+              </button>
+            </div>
+            <div class="flex items-center justify-center gap-6 flex-wrap text-sm text-white/60 font-medium">
+              <span>✓ Gratis selamanya</span>
+              <span>✓ Tanpa kartu kredit</span>
+              <span>✓ Aktif dalam 60 detik</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+ 
+    <footer class="border-t border-gray-100 py-10 bg-white">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 sq-xs bg-gradient-to-br from-violet-500 to-pink-500 flex items-center justify-center shadow-md shadow-violet-100">
+              <span class="text-white font-space font-bold text-sm">TF</span>
+            </div>
+            <span class="font-space font-bold text-gray-900">Tugas<span class="text-violet-600">Farhan</span></span>
+          </div>
+
+          <div class="text-xs text-gray-400 text-center leading-relaxed">
+            © 2026 TugasFarhan Gaming Hub ·
+            <span class="font-semibold text-gray-600">Farhan Arkabima</span> · NIM: 20240140197<br>
+            Tugas Pertemuan 10 — Kelas D 
+          </div>
+
+          <div class="flex items-center gap-5">
+            <a href="#" class="text-sm font-medium text-gray-400 hover:text-violet-600 transition-colors">Privacy</a>
+            <a href="#" class="text-sm font-medium text-gray-400 hover:text-violet-600 transition-colors">Terms</a>
+            <a href="#" class="text-sm font-medium text-gray-400 hover:text-violet-600 transition-colors">Kontak</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>
